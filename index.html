@@ -6,53 +6,152 @@
   <title>Mattéo Guéguen — Aerospace Bracket Engineering Project</title>
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --subcard: #0f172a; --text: #f8fafc; --muted: #94a3b8;
-      --accent: #38bdf8; --border: #334155; --status: #f59e0b; --good: #34d399;
+      --bg: #0b1120;
+      --card: #111a2e;
+      --subcard: #0b1324;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: #1e2d4a;
+      --status: #f59e0b;
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.08);
+      --warn-soft: rgba(245, 158, 11, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.65; padding: 2.5rem 1rem; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 1.2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
-    h1 { font-size: 2.1rem; color: #fff; }
-    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0.25rem; font-size: 1.05rem; }
-    .status-badge { background: rgba(245, 158, 11, 0.15); color: var(--status); border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-    nav.toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-bottom: 1.6rem; font-size: 0.9rem; }
-    nav.toc a { color: var(--muted); }
+    body {
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2.5rem 1rem 3rem;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.6rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    h1 { font-size: 2.2rem; color: #fff; letter-spacing: -0.02em; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0.25rem; font-size: 1.02rem; }
+    .status-badge {
+      background: var(--warn-soft);
+      color: var(--status);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    nav.toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-bottom: 1.6rem; font-size: 0.9rem; }
+    nav.toc a { color: var(--muted); transition: color 0.15s ease; }
     nav.toc a:hover { color: var(--accent); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 1.8rem; }
-    .card h2 { font-size: 1.5rem; color: #fff; margin-bottom: 0.6rem; }
-    .card h3 { font-size: 1.1rem; color: var(--accent); margin: 1.5rem 0 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .kpi {
+      background: linear-gradient(180deg, rgba(22, 36, 71, 0.7) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+    }
+    .kpi.good { border-top-color: var(--good); }
+    .kpi.warn { border-top-color: var(--status); }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; color: #fff; margin: 0.25rem 0 0.1rem; line-height: 1.1; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+    .card h2 { font-size: 1.5rem; color: #fff; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .card h3 { font-size: 1.05rem; color: var(--accent); margin: 1.6rem 0 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 1.4rem; }
-    .tag { background: var(--subcard); color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border); }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
     p { color: #e2e8f0; margin-bottom: 0.9rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
-    .box { background: var(--subcard); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
-    .box h4 { color: #fff; font-size: 1rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    .box { background: var(--subcard); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+    .box h4 { color: #fff; font-size: 0.98rem; margin-bottom: 0.65rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; }
     ul { padding-left: 1.2rem; color: #cbd5e1; font-size: 0.94rem; }
     li { margin-bottom: 0.45rem; }
     li strong { color: #fff; }
-    .keybox { background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 8px; padding: 1.1rem 1.3rem; margin: 1.2rem 0 0.4rem; }
-    .keybox h4 { color: var(--good); font-size: 1rem; margin-bottom: 0.5rem; }
-    .keybox ul { font-size: 0.95rem; }
+
+    .keybox {
+      background: var(--good-soft);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.2rem 0 0.4rem;
+    }
+    .keybox h4 { color: var(--good); font-size: 0.98rem; margin-bottom: 0.5rem; }
+    .keybox ul { font-size: 0.94rem; }
+
     .gallery-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1rem; }
-    .gallery-item { background: var(--subcard); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; display: flex; flex-direction: column; }
-    .gallery-item img { width: 100%; height: auto; border-radius: 6px; display: block; border: 1px solid #1e293b; }
-    .gallery-item h4 { font-size: 0.98rem; color: #fff; margin-top: 0.75rem; }
+    .gallery-item {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .gallery-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .gallery-item img { width: 100%; height: auto; border-radius: 6px; display: block; border: 1px solid #1e2d4a; }
+    .gallery-item h4 { font-size: 0.98rem; color: #fff; margin-top: 0.8rem; }
     .gallery-item p { font-size: 0.86rem; color: var(--muted); margin-top: 0.3rem; margin-bottom: 0; }
-    .tbl { width: 100%; border-collapse: collapse; margin: 1rem 0 0.4rem; font-size: 0.92rem; }
-    .tbl th, .tbl td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; }
-    .tbl th { background: var(--subcard); color: var(--accent); }
+
+    .tbl-wrap { overflow-x: auto; }
+    .tbl { width: 100%; border-collapse: collapse; margin: 1rem 0 0.4rem; font-size: 0.9rem; }
+    .tbl th, .tbl td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+    .tbl th { background: var(--subcard); color: var(--accent); font-weight: 600; }
     .tbl td { color: #e2e8f0; }
+    .tbl tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .highlight { color: var(--good); font-weight: 700; }
     .note { color: var(--muted); font-size: 0.84rem; margin-top: 0.4rem; }
     .wip { color: var(--status); font-weight: 600; }
-    .next-steps { background: rgba(56, 189, 248, 0.08); border-left: 4px solid var(--accent); padding: 1.1rem 1.3rem; border-radius: 0 8px 8px 0; margin-top: 1.6rem; }
+
+    .next-steps {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.6rem;
+    }
     .next-steps h4 { color: var(--accent); font-size: 0.98rem; margin-bottom: 0.4rem; }
-    .next-steps p { font-size: 0.93rem; margin-bottom: 0; color: #e2e8f0; }
     .next-steps ul { margin-top: 0.5rem; }
-    @media (max-width: 780px) { .gallery-3, .two-col { grid-template-columns: 1fr; } .tbl { font-size: 0.8rem; } }
-    footer { margin-top: 2rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    footer { margin-top: 2.2rem; text-align: center; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
     a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 780px) { .gallery-3, .two-col { grid-template-columns: 1fr; } .tbl { font-size: 0.82rem; } }
   </style>
 </head>
 <body>
@@ -62,43 +161,66 @@
         <h1>Mattéo Guéguen</h1>
         <p class="subtitle">4th-Year General Engineering Student — ECAM Rennes (Mechanical &amp; Aerospace)</p>
       </div>
-      <span class="status-badge">Project Status: A &amp; B simulated — C in progress</span>
+      <span class="status-badge">Status: A &amp; B simulated · C preliminary (LC2 &amp; LC3 static)</span>
     </header>
 
     <nav class="toc" aria-label="Page sections">
       <a href="#overview">Overview</a>
       <a href="#variants">Variants</a>
-      <a href="#results">FEA results</a>
-      <a href="#handcalc">Hand calculations</a>
+      <a href="#results">FEA Results</a>
+      <a href="#dfam">DfAM &amp; Justifications</a>
+      <a href="#handcalc">Hand Calculations</a>
       <a href="#limits">Limitations</a>
-      <a href="#next">Next steps</a>
+      <a href="#next">Next Steps</a>
     </nav>
 
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <div class="kpi good">
+        <div class="kpi-label">Mass Reduction (A → C)</div>
+        <div class="kpi-value">−80.4%</div>
+        <div class="kpi-sub">1,490.5 g → 291.4 g (6.476e-5 m³ × 4,500 kg/m³)</div>
+      </div>
+      <div class="kpi warn">
+        <div class="kpi-label">LC3 Peak Stress (C)</div>
+        <div class="kpi-value">584.6 MPa</div>
+        <div class="kpi-sub">Cutting plane Y = −2.1 mm · LC2: 277.8 MPa · raw singularity excluded</div>
+      </div>
+      <div class="kpi good">
+        <div class="kpi-label">Worst-case MS (C, LC3)</div>
+        <div class="kpi-value">+0.37</div>
+        <div class="kpi-sub">Against 800 MPa yield · LC2: +1.88 (same plane)</div>
+      </div>
+      <div class="kpi good">
+        <div class="kpi-label">LC2 Stiffness / Mass</div>
+        <div class="kpi-value">≈ 60 N/mm/g</div>
+        <div class="kpi-sub">A ≈ 52 · B ≈ 41 · C max disp. 0.474 mm (&lt; 1 mm)</div>
+      </div>
+    </section>
+
     <article class="card" id="overview">
-      <h2>Aerospace Structural Bracket — Parametric CAD, Lightweight Design &amp; FEA</h2>
+      <h2>Aerospace Structural Bracket — Parametric CAD, Topology Optimization &amp; FEA</h2>
       <div class="tags">
-        <span class="tag">Parametric CAD (SpaceClaim &amp; Onshape)</span>
-        <span class="tag">Topology Optimization (FreeCAD) — in progress</span>
-        <span class="tag">IronPython scripting (Variant C) — in progress</span>
+        <span class="tag">Parametric CAD (Onshape)</span>
+        <span class="tag">Topology Optimization (nTop)</span>
+        <span class="tag">DfAM Considerations</span>
         <span class="tag">FEA Simulation (SimScale)</span>
-        <span class="tag">Hand calculations (bolted joint, lug)</span>
-        <span class="tag">Design for Mass Reduction</span>
+        <span class="tag">Hand Calculations (Bolted Joint, Lug)</span>
+        <span class="tag">Ti-6Al-4V Mass Reduction</span>
       </div>
 
       <p>
         This academic engineering project focuses on the mechanical design and iterative weight reduction of a structural aerospace mounting bracket in Ti-6Al-4V.
         The objective was to follow a structured engineering workflow: establish functional mounting interfaces, define load cases and acceptance criteria,
-        explore three distinct structural concepts, then compare them with Finite Element Analysis (FEA) on mass, stress, margin of safety, displacement and natural frequency.
+        explore three distinct structural concepts (solid, pocketed, and topology-optimized), and compare them using Finite Element Analysis (FEA).
       </p>
 
       <div class="keybox">
-        <h4>Key results so far (A vs B)</h4>
+        <h4>Key Results Summary (A vs B vs C)</h4>
         <ul>
-          <li><strong>−33.5 % mass</strong> with four pockets (1,490.5 g → 991.1 g).</li>
-          <li><strong>Lowest margin of safety in the FEA: 6.6</strong> (Variant B, LC2) — the structure uses only 3–13 % of the yield strength.</li>
-          <li><strong>Trade-off:</strong> displacement roughly doubles (LC2: 0.107 → 0.204 mm, stiffness −48 %).</li>
-          <li><strong>Tightest margin overall: the M6 bolted joint (+0.18 on proof load)</strong>, from the hand calculation.</li>
-          <li>Variant C, mesh convergence and Variant B LC3 / modal analysis are still in progress.</li>
+          <li><strong>−80.4 % mass with Variant C</strong> (1,490.5 g → 291.4 g, volume 6.476e-5 m³ at 4,500 kg/m³) via topology optimization and smoothing in <strong>nTop</strong>, compared to −33.5 % with pocketed Variant B (991.1 g).</li>
+          <li><strong>Stress on C (LC2 &amp; LC3):</strong> the raw field maximum (1,567 MPa in LC2) is a numerical singularity at the rigid bolt-hole supports, confined to a zone under about 1.5 mm, and is excluded. On a cutting plane at Y = −2.1 mm the maximum is 277.8 MPa in LC2 (MS = +1.88) and 584.6 MPa in LC3 (MS = +0.37). Margins are positive but tighter than on A and B; the LC3 hotspot is still to be located, and values are not mesh-converged.</li>
+          <li><strong>Displacement passes LC2 and LC3:</strong> maximum displacement of C is 0.474 mm in LC2 and 0.835 mm in LC3, below the 1.00 mm limit (tight in LC3). Stiffness per unit mass (LC2: load / max displacement / mass) is highest for C: ≈ 60 N/mm per gram, versus ≈ 52 for A and ≈ 41 for B.</li>
+          <li><strong>Bolted joint:</strong> +0.18 on proof load (hand calculation), the tightest margin of Variants A and B. Variant C’s peak stress is still being verified.</li>
         </ul>
       </div>
 
@@ -107,19 +229,20 @@
           <h4>1. Design Specifications &amp; Constraints</h4>
           <ul>
             <li><strong>Functional Interfaces:</strong> 80 × 110 × 12 mm base with four Ø6.4 mounting holes, and a Ø8 eye (R12 × 24 mm) about 160 mm from the base.</li>
-            <li><strong>Load cases:</strong> LC1 = 5,560 N (axial), LC2 = 8,340 N (45°), LC3 = 11,120 N (vertical), applied at the eye bore, base fixed. Values come from the public <a href="https://grabcad.com/challenges/airplane-bearing-bracket-challenge" target="_blank" rel="noopener">GrabCAD Airplane Bearing Bracket Challenge</a> (1,250 / 1,875 / 2,500 lbf); they are treated as design loads (safety factor already included) and their directions are adapted to this geometry.</li>
-            <li><strong>Acceptance criteria:</strong> margin of safety MS = Fty / σ<sub>max</sub> − 1 ≥ 0 (no additional safety factor), displacement &lt; 1 mm, first natural frequency ≥ 500 Hz, mesh sensitivity &lt; 5 %.</li>
-            <li><strong>Mass Optimization:</strong> remove non-contributing material while preserving stiffness.</li>
+            <li><strong>Load cases:</strong> LC1 = 5,560 N (axial), LC2 = 8,340 N (45°), LC3 = 11,120 N (vertical), applied at the eye bore, base fixed. Values come from the public <a href="https://grabcad.com/challenges/airplane-bearing-bracket-challenge" target="_blank" rel="noopener">GrabCAD Airplane Bearing Bracket Challenge</a> (1,250 / 1,875 / 2,500 lbf).</li>
+            <li><strong>Acceptance criteria:</strong> margin of safety MS = Fty / σ<sub>max</sub> − 1 ≥ 0 (loads treated as design loads, no additional safety factor), displacement &lt; 1 mm, first natural frequency ≥ 500 Hz, mesh sensitivity &lt; 5 %.</li>
           </ul>
         </div>
 
         <div class="box">
           <h4>2. Engineering Methodology &amp; Workflow</h4>
           <ul>
-            <li><strong>Requirements sheet:</strong> geometry, material (E = 114 GPa, Fty = 800 MPa, ρ = 4,500 kg/m³), load cases and criteria written before any simulation.</li>
-            <li><strong>Parametric CAD:</strong> variants A and B built around driving dimensions in Onshape. Variant C: shape from a topology optimisation in FreeCAD, to be rebuilt in SpaceClaim with an IronPython script (in progress).</li>
-            <li><strong>CAD-to-FEA Pipeline:</strong> clean B-Rep (STEP) solids exported from <strong>Onshape</strong> and meshed in <strong>SimScale</strong>.</li>
+            <li><strong>Requirements sheet:</strong> Ti-6Al-4V (E = 114 GPa, Fty = 800 MPa, ρ = 4,500 kg/m³), load cases and criteria defined before simulation.</li>
+            <li><strong>Parametric CAD (A &amp; B):</strong> built around driving dimensions in <strong>Onshape</strong>.</li>
+            <li><strong>Topology Optimization (C):</strong> organic load-path geometry generated in <strong>nTop</strong> (compliance minimisation, 0.22 volume-fraction target, material around the bolt holes protected by a constraint, smoothed via <em>Smoothen Body</em>).</li>
+            <li><strong>CAD-to-FEA Pipeline:</strong> linear static FEA in <strong>SimScale</strong>; mass of C computed from its final volume (6.476e-5 m³ × 4,500 kg/m³); bolt loads verified by hand.</li>
             <li><strong>Verification:</strong> reaction forces checked against applied loads; stresses read away from numerical singularities; bolt loads checked by hand.</li>
+            <li><strong>Supports:</strong> A and B are fixed on the base back face; C (base web removed by the optimization) is fixed on the four bolt-hole walls. The comparison is therefore not strictly like-for-like (see limitations).</li>
           </ul>
         </div>
       </div>
@@ -127,124 +250,194 @@
 
     <article class="card" id="variants">
       <h3 style="margin-top:0">3. Three Design Variants</h3>
-      <p>Three separate models allow a step-by-step evaluation of how geometry affects stiffness, stress and total mass:</p>
-
       <div class="gallery-3">
         <div class="gallery-item">
           <a href="variante-A.png" target="_blank" rel="noopener"><img src="variante-A.png" alt="Variant A - Baseline Geometry"></a>
-          <h4>Variant A — Solid Baseline · 1,490 g</h4>
-          <p>Functional reference validating interface dimensions and load paths. Benchmark for mass and stiffness.</p>
+          <h4>Variant A — Solid Baseline · 1,490.5 g</h4>
+          <p>Functional reference validating interface dimensions and load paths.</p>
         </div>
         <div class="gallery-item">
           <a href="variante-B.png" target="_blank" rel="noopener"><img src="variante-B.png" alt="Variant B - Pocketed"></a>
-          <h4>Variant B — Four Pockets · 991 g</h4>
-          <p>First weight-reduction iteration: pockets in low-stress areas, ribs aligned with the main force vectors (−33.5 % mass).</p>
+          <h4>Variant B — Four Pockets · 991.1 g</h4>
+          <p>Pockets in low-stress areas, ribs aligned with main force vectors (−33.5 % vs A).</p>
         </div>
         <div class="gallery-item">
-          <!-- TODO: make sure this image is your own CAD render (or credit its source) -->
-          <a href="variante-C.png" target="_blank" rel="noopener"><img src="variante-C.png" alt="Variant C - Organic lightweight design"></a>
-          <h4>Variant C — Organic Lightweight Design <span class="wip">(in progress)</span></h4>
-          <p>Shape to be derived from a topology optimisation in FreeCAD on the three load cases, then rebuilt as clean B-Rep geometry with an IronPython script for machining or additive manufacturing. Optimisation and simulation in progress.</p>
+          <a href="variante-C.png" target="_blank" rel="noopener"><img src="variante-C.png" alt="Variant C - nTop Topology Optimization"></a>
+          <h4>Variant C — Organic DfAM (nTop) · 291.4 g</h4>
+          <p>Topology-optimized solid geometry smoothed in nTop for SLM (−80.4 % vs A). Singularity at the supports excluded (see results).</p>
         </div>
       </div>
     </article>
 
     <article class="card" id="results">
-      <h3 style="margin-top:0">4. FEA Results — Variants A vs B (SimScale, linear static)</h3>
-      <p>Same material, interfaces, fixed support and load cases for every variant.</p>
-
-      <table class="tbl">
-        <tr><th>Metric</th><th>A — Baseline</th><th>B — Pocketed</th><th>Change A → B</th></tr>
-        <tr><td>Mass</td><td>1,490.5 g</td><td>991.1 g</td><td><strong>−33.5 %</strong> (−499 g)</td></tr>
-        <tr><td>LC1 — σ<sub>max</sub> / MS / u<sub>max</sub></td><td>23.5 MPa / 33.0 / 0.012 mm</td><td>42.4 MPa / 17.9 / 0.027 mm</td><td>σ ×1.8</td></tr>
-        <tr><td>LC2 — σ<sub>max</sub> / MS / u<sub>max</sub></td><td>47.9 MPa / 15.7 / 0.107 mm</td><td>105.0 MPa / 6.6 / 0.204 mm</td><td>σ ×2.2 · stiffness −48 %</td></tr>
-        <tr><td>LC3 — σ<sub>max</sub> / MS / u<sub>max</sub></td><td>65.1 MPa / 11.3 / 0.149 mm</td><td class="wip">in progress</td><td>—</td></tr>
-        <tr><td>Mode 1 frequency</td><td>1,298 Hz</td><td class="wip">in progress</td><td>—</td></tr>
-        <tr><td>Peak stress / yield (σ<sub>max</sub> / Fty)</td><td>2.9 % (LC1) · 6.0 % (LC2) · 8.1 % (LC3)</td><td>5.3 % (LC1) · 13.1 % (LC2)</td><td>—</td></tr>
-      </table>
-      <p class="note">Variant C: simulation in progress. MS = Fty / σ<sub>max</sub> − 1 with Fty = 800 MPa.</p>
-
-      <h3>Simulation plots</h3>
-      <p>Load case LC2 (8,340 N at 45°), same colour scale for A and B on each pair.</p>
-      <div class="two-col">
-    <figure class="box">
-      <a href="A_LC2_vonmises.png" target="_blank" rel="noopener"><img src="A_LC2_vonmises.png" alt="Variant A, LC2, von Mises stress" style="width:100%;border-radius:6px;" onerror="this.parentElement.style.display='none'"></a>
-      <figcaption class="note">A — von Mises stress, max 47.9 MPa</figcaption>
-    </figure>
-    <figure class="box">
-      <a href="B_LC2_vonmises.png" target="_blank" rel="noopener"><img src="B_LC2_vonmises.png" alt="Variant B, LC2, von Mises stress" style="width:100%;border-radius:6px;" onerror="this.parentElement.style.display='none'"></a>
-      <figcaption class="note">B — von Mises stress, max 105.0 MPa</figcaption>
-    </figure>
-    <figure class="box">
-      <a href="A_LC2_deplacement.png" target="_blank" rel="noopener"><img src="A_LC2_deplacement.png" alt="Variant A, LC2, displacement" style="width:100%;border-radius:6px;" onerror="this.parentElement.style.display='none'"></a>
-      <figcaption class="note">A — displacement, max 0.107 mm</figcaption>
-    </figure>
-    <figure class="box">
-      <a href="B_LC2_deplacement.png" target="_blank" rel="noopener"><img src="B_LC2_deplacement.png" alt="Variant B, LC2, displacement" style="width:100%;border-radius:6px;" onerror="this.parentElement.style.display='none'"></a>
-      <figcaption class="note">B — displacement, max 0.204 mm</figcaption>
-    </figure>
-    <figure class="box">
-      <a href="A_LC3_vonmises.png" target="_blank" rel="noopener"><img src="A_LC3_vonmises.png" alt="Variant A, LC3, von Mises stress" style="width:100%;border-radius:6px;" onerror="this.parentElement.style.display='none'"></a>
-      <figcaption class="note">A — LC3 (11,120 N), von Mises stress, max 65.1 MPa</figcaption>
-    </figure>
-    <figure class="box">
-      <a href="A_mode1.png" target="_blank" rel="noopener"><img src="A_mode1.png" alt="Variant A, first vibration mode" style="width:100%;border-radius:6px;" onerror="this.parentElement.style.display='none'"></a>
-      <figcaption class="note">A — mode 1, 1,298 Hz</figcaption>
-    </figure>
+      <h3 style="margin-top:0">4. FEA Results — Variants A vs B vs C (SimScale, linear static)</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <tr>
+            <th>Metric</th>
+            <th>A — Baseline</th>
+            <th>B — Pocketed</th>
+            <th>C — Organic (nTop)</th>
+            <th>Change A → C</th>
+          </tr>
+          <tr>
+            <td>Mass / Volume</td>
+            <td>1,490.5 g</td>
+            <td>991.1 g</td>
+            <td><strong>291.4 g</strong> (6.476e-5 m³)</td>
+            <td class="highlight">−80.4 % (−1,199.1 g)</td>
+          </tr>
+          <tr>
+            <td>LC1 — σ<sub>max</sub> / MS / u<sub>max</sub></td>
+            <td>23.5 MPa / 33.0 / 0.012 mm</td>
+            <td>42.4 MPa / 17.9 / 0.027 mm</td>
+            <td class="wip">in progress</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>LC2 — σ<sub>max</sub> / MS / u<sub>max</sub></td>
+            <td>47.9 MPa / 15.7 / 0.107 mm</td>
+            <td>105.0 MPa / 6.6 / 0.204 mm</td>
+            <td>277.8 MPa* / +1.88 / <strong>0.474 mm</strong></td>
+            <td>*Singularity excluded</td>
+          </tr>
+          <tr>
+            <td>LC3 — σ<sub>max</sub> / MS / u<sub>max</sub></td>
+            <td>65.1 MPa / 11.3 / 0.149 mm</td>
+            <td class="wip">in progress</td>
+            <td>584.6 MPa* / +0.37 / <strong>0.835 mm</strong></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>LC2 stiffness / mass (F / u<sub>max</sub> / m)</td>
+            <td>≈ 52 N/mm/g</td>
+            <td>≈ 41 N/mm/g</td>
+            <td><strong>≈ 60 N/mm/g</strong></td>
+            <td class="highlight">≈ +15 %</td>
+          </tr>
+          <tr>
+            <td>Support in SimScale</td>
+            <td>Base back face</td>
+            <td>Base back face</td>
+            <td>Bolt-hole walls</td>
+            <td>Not like-for-like</td>
+          </tr>
+          <tr>
+            <td>Peak stress / yield (σ<sub>max</sub> / Fty)</td>
+            <td>2.9 % (LC1) · 6.0 % (LC2) · 8.1 % (LC3)</td>
+            <td>5.3 % (LC1) · 13.1 % (LC2)</td>
+            <td>34.7 % (LC2) · 73.1 % (LC3), cutting plane Y = −2.1 mm</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Mode 1 frequency</td>
+            <td>1,298 Hz</td>
+            <td class="wip">in progress</td>
+            <td class="wip">in progress</td>
+            <td>—</td>
+          </tr>
+        </table>
       </div>
-      <p class="note">Peak values are local and read away from load and support singularities.</p>
+      <p class="note">*Variant C: the raw field maximum (1,567 MPa in LC2) is a singularity at the rigid supports, confined to under about 1.5 mm, and is excluded. Reported C values are the maxima on a cutting plane at Y = −2.1 mm (normal Y), identical for LC2 and LC3; they are not global maxima. Stiffness/mass uses the maximum displacement at the eye for each variant.</p>
+
+      <h3>Simulation Plots — LC2 (8,340 N at 45°)</h3>
+      <div class="gallery-3">
+        <figure class="gallery-item">
+          <a href="A_LC2_vonmises.png" target="_blank" rel="noopener"><img src="A_LC2_vonmises.png" alt="Variant A, LC2, von Mises stress" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>A — von Mises, max 47.9 MPa</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="B_LC2_vonmises.png" target="_blank" rel="noopener"><img src="B_LC2_vonmises.png" alt="Variant B, LC2, von Mises stress" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>B — von Mises, max 105.0 MPa</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="C_LC2_vonmises.png" target="_blank" rel="noopener"><img src="C_LC2_vonmises.png" alt="Variant C, LC2, von Mises stress" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>C — LC2, von Mises on a cutting plane (normal Y, Y = −2.1 mm), legend capped at 400 MPa: max 277.8 MPa on this plane. The raw 1,567 MPa spike at the rigid supports is a singularity and is excluded.</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="A_LC2_deplacement.png" target="_blank" rel="noopener"><img src="A_LC2_deplacement.png" alt="Variant A, LC2, displacement" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>A — displacement, max 0.107 mm</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="B_LC2_deplacement.png" target="_blank" rel="noopener"><img src="B_LC2_deplacement.png" alt="Variant B, LC2, displacement" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>B — displacement, max 0.204 mm</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="C_LC2_deplacement.png" target="_blank" rel="noopener"><img src="C_LC2_deplacement.png" alt="Variant C, LC2, displacement" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>C — displacement, max 0.474 mm</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="A_LC3_vonmises.png" target="_blank" rel="noopener"><img src="A_LC3_vonmises.png" alt="Variant A, LC3, von Mises stress" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>A — LC3 (11,120 N), von Mises, max 65.1 MPa</p>
+        </figure>
+        <figure class="gallery-item">
+          <a href="A_mode1.png" target="_blank" rel="noopener"><img src="A_mode1.png" alt="Variant A, first vibration mode" onerror="this.parentElement.parentElement.style.display='none'"></a>
+          <p>A — mode 1, 1,298 Hz</p>
+        </figure>
+      </div>
+      <p class="note">Each plot has its own colour scale (shown on the image). Peak values are local and read away from load and support singularities.</p>
 
       <p>
-        <strong>Reading the results.</strong> Pocketing removes a third of the mass while every margin of safety stays well above zero (lowest so far: MS = 6.6 on LC2).
-        Variant A uses only 3–8 % of the yield strength, so it is strongly over-designed for strength.
-        The trade-off of pocketing is stiffness: displacement roughly doubles, so stiffness per unit mass drops by about 20 %.
-        The lightweight variants are therefore limited by stiffness and by the bolted joint rather than by yield.
+        <strong>Reading the results.</strong> Pocketing (B) removes a third of the mass while every margin of safety stays well above zero (lowest on A and B: MS = 6.6, LC2).
+        Variant C removes 80 % of the mass and keeps a positive margin (MS = +1.88 in LC2 and +0.37 in LC3 on the cutting plane Y = −2.1 mm) with the highest stiffness per unit mass (≈ 60 N/mm/g).
+        A and B use only 3–13 % of the yield strength, so they are strongly over-designed for strength; the pockets cost stiffness (LC2 displacement roughly doubles).
+        The lightweight variants are limited by stiffness, by the bolted joint and, for C, by the stability of slender members rather than by yield alone.
       </p>
     </article>
 
+    <article class="card" id="dfam">
+      <h3 style="margin-top:0">5. Design Justifications &amp; SLM Printability</h3>
+      <ul>
+        <li><strong>Solid organic topology over lattices/TPMS:</strong> avoids trapped Ti-6Al-4V powder, simplifies post-processing, and reduces stress concentrations at lattice-to-skin junctions.</li>
+        <li><strong>Build orientation &amp; supports (to verify):</strong> align mounting base so critical overhangs stay within SLM limits; place sacrificial supports on non-functional edges rather than bores.</li>
+        <li><strong>Post-machining allowance:</strong> keep stock/allowance on bolt seats, mounting faces, and the Ø8 eye bore to guarantee flatness and tolerances.</li>
+        <li><strong>Buckling &amp; thin-strut risk:</strong> slender struts in Variant C require buckling verification before flight/qualification claims.</li>
+      </ul>
+    </article>
+
     <article class="card" id="handcalc">
-      <h3 style="margin-top:0">Hand calculations — bolted joint and lug</h3>
-      <p>Independent of the FEA, the base joint (4 × M6 class 8.8, bolt pattern 53.6 × 83.6 mm) and the eye were checked by hand on the worst case, LC3 (11,120 N along −Z, lever arm 148 mm from the base).</p>
-      <table class="tbl">
-        <tr><th>Check</th><th>Calculation</th><th>Result</th></tr>
-        <tr><td>Overturning moment</td><td>M = 11,120 N × 148 mm</td><td>1.65 kN·m</td></tr>
-        <tr><td>Tension per bolt (row at z = ±41.8 mm)</td><td>T = M / (4 × 41.8 mm). A second model with a prying pivot at the plate edge gives M / (2 × 96.8 mm) = 8.5 kN; the higher value is retained</td><td>9.8 kN</td></tr>
-        <tr><td>Shear per bolt</td><td>V = 11,120 N / 4</td><td>2.8 kN</td></tr>
-        <tr><td>M6 8.8 capacities (A<sub>s</sub> = 20.1 mm²)</td><td>proof 580 MPa · A<sub>s</sub>; rupture 800 MPa · A<sub>s</sub>; shear 0.6 · 800 MPa · A<sub>s</sub></td><td>11.7 kN / 16.1 kN / 9.6 kN</td></tr>
-        <tr><td>Margin in tension (proof load)</td><td>11.7 / 9.8 − 1</td><td><strong>+0.18</strong></td></tr>
-        <tr><td>Tension–shear interaction (rupture)</td><td>(9.8/16.1)² + (2.8/9.6)²</td><td>0.46 (&lt; 1)</td></tr>
-        <tr><td>Lug, net section (Ø8 bore, R12, 24 mm long)</td><td>11,120 N / (2 × 8 mm × 24 mm); margin against Fty = 800 MPa</td><td>29 MPa · MS ≈ 26.6</td></tr>
-        <tr><td>Lug, bearing on the bore</td><td>11,120 N / (8 mm × 24 mm); margin against Fty (conservative allowable)</td><td>58 MPa · MS ≈ 12.8</td></tr>
-      </table>
-      <p class="note">Simplified rigid-plate model, no preload; prying action, which can increase bolt tension, is not modelled. The loads are taken as given, without an additional factor of safety.
-      With the usual aerospace factor of 1.5 on ultimate loads, the M6 joint would be marginal (interaction ≈ 1.03), so a larger bolt (M8) or a stronger fastener would be needed — a design recommendation, not a verified design.</p>
+      <h3 style="margin-top:0">6. Hand Calculations — Bolted Joint &amp; Lug</h3>
+      <p>Independent of the FEA, the base joint (4 × M6 class 8.8, bolt pattern 53.6 × 83.6 mm) and the eye were checked on LC3 (11,120 N along −Z, lever arm 148 mm).</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <tr><th>Check</th><th>Calculation</th><th>Result</th></tr>
+          <tr><td>Overturning moment</td><td>M = 11,120 N × 148 mm</td><td>1.65 kN·m</td></tr>
+          <tr><td>Tension per bolt</td><td>T = M / (4 × 41.8 mm). A prying-pivot model gives M / (2 × 96.8 mm) = 8.5 kN; the higher value is retained</td><td>9.8 kN</td></tr>
+          <tr><td>Shear per bolt</td><td>V = 11,120 N / 4</td><td>2.8 kN</td></tr>
+          <tr><td>M6 8.8 capacities (A<sub>s</sub> = 20.1 mm²)</td><td>proof 580 MPa · A<sub>s</sub>; rupture 800 MPa · A<sub>s</sub>; shear 0.6 · 800 MPa · A<sub>s</sub></td><td>11.7 / 16.1 / 9.6 kN</td></tr>
+          <tr><td>Margin in tension (proof load)</td><td>11.7 / 9.8 − 1</td><td><strong>+0.18</strong></td></tr>
+          <tr><td>Tension–shear interaction</td><td>(9.8/16.1)² + (2.8/9.6)²</td><td>0.46 (&lt; 1)</td></tr>
+          <tr><td>Lug, net section (Ø8 bore, R12, 24 mm long)</td><td>11,120 N / (2 × 8 mm × 24 mm); margin against Fty = 800 MPa</td><td>29 MPa · MS ≈ 26.6</td></tr>
+          <tr><td>Lug, bearing on the bore</td><td>11,120 N / (8 mm × 24 mm); margin against Fty</td><td>58 MPa · MS ≈ 12.8</td></tr>
+        </table>
+      </div>
+      <p class="note">Simplified rigid-plate model: preload and prying are not modelled. Loads are taken as design loads (safety factor already included). With an additional factor of 1.5 the M6 joint would be marginal (interaction ≈ 1.03), so a larger bolt (M8) or a stronger fastener would be needed — a design recommendation, not a verified design.</p>
     </article>
 
     <article class="card" id="limits">
-      <h3 style="margin-top:0">Limitations</h3>
+      <h3 style="margin-top:0">7. Limitations &amp; Next Steps</h3>
       <ul>
-        <li>Linear static analysis only — no fatigue, no buckling check (relevant for slender members), no plasticity.</li>
+        <li>Linear static only — no fatigue, no buckling check, no plasticity.</li>
+        <li>Bolts are not modelled and supports are rigid. A and B are fixed on the base back face, C on the bolt-hole walls: the comparison is not strictly like-for-like, and rigid hole-wall supports can create local stress peaks.</li>
+        <li>No mesh convergence study: the &lt; 5 % sensitivity criterion is not verified, so stress values are indicative. Margins on A and B are large (≥ 6.6), and the peak on C is handled with cutting planes.</li>
         <li>Point-like loads and rigid supports create local stress singularities; stresses are read a few millimetres away from them.</li>
-        <li>Bolts are not modelled. Hand check: LC3 gives about 9.8 kN per M6 8.8 bolt against about 11.7 kN proof load (margin +0.18) — the tightest margin of the assembly (see hand calculations).</li>
-        <li>Variant C: topology optimisation (FreeCAD) and CAD reconstruction in progress; not yet simulated.</li>
-        <li>Mesh convergence study: <span class="wip">to be completed</span>. Until then, the stress values are not mesh-independent.</li>
+        <li>The raw 1,567 MPa peak on Variant C LC2 is treated as a support singularity (stress under 800 MPa beyond about 1.5 mm) and excluded. C stresses come from one cutting plane (Y = −2.1 mm), not from the global field; the LC3 hotspot (584.6 MPa) is not yet located and the margin is the tightest of the three variants.</li>
         <li>Academic project, not certified.</li>
       </ul>
-
       <div class="next-steps" id="next">
-        <h4>Current Work &amp; Next Steps</h4>
+        <h4>Next Steps</h4>
         <ul>
-          <li>Simulate Variant C (LC1–LC3 and modal) with the same settings as A and B.</li>
-          <li>Complete LC3 and the modal analysis for Variant B.</li>
-          <li>Run a mesh convergence study on one load case.</li>
-          <li>Check buckling of the compressed members of Variant C by hand.</li>
-          <li>Final comparison table, conclusion and result plots on a common colour scale.</li>
+          <li>Mesh convergence check on one load case (optional refinement near the supports of Variant C).</li>
+          <li>Locate the LC3 hotspot on Variant C (threshold filter above 400 MPa) and complete LC1 and the modal analysis.</li>
+          <li>Document SLM build orientation, support strategy, and machining allowances.</li>
+          <li>Check buckling on the compressed diagonal strut.</li>
+          <li>Re-run A and B with the same support as C (bolt-hole walls) for a like-for-like comparison.</li>
         </ul>
       </div>
     </article>
 
     <footer>
-      Mattéo Guéguen — ECAM Rennes · Academic project · Last update: 30 November 2026
+      Mattéo Guéguen — ECAM Rennes · Academic project · Last update: 20 December 2026
     </footer>
   </div>
 </body>
